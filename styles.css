@@ -51,13 +51,6 @@ a { color: inherit; }
   letter-spacing: -0.01em;
 }
 
-.header-link {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 1rem;
-  text-underline-offset: 0.2em;
-}
-
 main > * {
   padding-inline: var(--gutter);
 }
@@ -217,21 +210,6 @@ h2 {
 .closing { color: var(--paper); }
 
 .closing h2 { margin-bottom: 1.5rem; }
-
-.closing-alt {
-  margin: 1.5rem 0 0;
-  color: var(--blush);
-}
-
-.closing-alt a { text-underline-offset: 0.2em; }
-
-.site-footer {
-  padding: 1.5rem var(--gutter) 2.5rem;
-  font-size: 0.9375rem;
-  color: var(--blush);
-}
-
-.site-footer p { margin: 0; }
 
 .story p {
   max-width: 34rem;
