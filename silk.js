@@ -68,12 +68,12 @@ loop(sec,()=>{const t=time(),[W,H]=size(c,.6);if(performance.now()-m.t>4000){m.t
 {const sec=$('#steps'),c=sec.querySelector('canvas'),li=[...sec.querySelectorAll('li')];
 const g=setup(c,`precision highp float;attribute vec2 a;uniform float t,yaw,head;uniform vec4 fit;uniform vec3 sh;varying vec3 N,T,P;varying vec2 q;
 const float TAU=6.28318;
-void curve(float s,out vec3 p,out vec3 d){float m=clamp(s,0.,3.),o=s-m,A=TAU*m;float vx=sh.x+TAU;
- p=vec3(sh.x*m+sin(A)+vx*o,sh.y*m-cos(A)+sh.y*o,sh.z*(s-1.5));d=vec3(sh.x+TAU*cos(A),sh.y+TAU*sin(A),sh.z);
- if(o!=0.){float k=o>0.?20.:4.2;p.y+=k*o*o;d.y+=k*o*2.;}}
+void curve(float s,out vec3 p,out vec3 d){float m=clamp(s,0.,3.),o=s-m,A=TAU*m;float vx=sh.x*1.8+TAU,f=m+.8*sin(A)/TAU,g=1.+.8*cos(A);
+ p=vec3(sh.x*f+sin(A)+vx*o,sh.y*f-cos(A)+sh.y*1.8*o,sh.z*(s-1.5));d=vec3(sh.x*g+TAU*cos(A),sh.y*g+TAU*sin(A),sh.z);
+ if(o!=0.){float k=o>0.?5.:6.;p.y+=k*o*o;d.y+=k*o*2.;}}
 vec3 S(float s,float v){vec3 p,d;curve(s,p,d);d=normalize(d);vec3 n=normalize(vec3(-d.y,d.x,0.)),z=normalize(cross(d,n));
- float f=.62+.5*sin(s*2.3+t*.35)+.12*sin(s*6.-t*.6);vec3 W=cos(f)*z+sin(f)*n,U=cross(d,W);
- float end=smoothstep(head,head-.42,s),hw=.46*mix(.12,1.,end);
+ float f=.34+.42*sin(s*2.3+t*.35)+.12*sin(s*6.-t*.6);vec3 W=cos(f)*z+sin(f)*n,U=cross(d,W);
+ float end=smoothstep(head,head-.42,s),hw=.33*mix(.12,1.,end);
  float loose=1.+1.6*(1.-end);
  return p+W*v*hw+U*(.05*sin(v*4.5+s*5.+t*.7)+.028*sin(v*9.-s*8.+t*.9)+.05*v*v*sin(s*11.-t))*loose;}
 vec3 ry(vec3 v){float C=cos(yaw),D=sin(yaw);v.x-=sh.x*1.5;v=vec3(C*v.x+D*v.z,v.y,-D*v.x+C*v.z);v.x+=sh.x*1.5;return v;}
@@ -96,8 +96,8 @@ for(let i=0;i<NS;i++)for(let j=0;j<NV;j++){const o=i*(NV+1)+j;ix.push(o,o+1,o+NV
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
 const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.enable(gl.DEPTH_TEST);
 let sm=null;loop(sec,()=>{const b=sec.getBoundingClientRect(),pr=clamp(-b.top/(b.height-innerHeight)),[W,H]=size(c,Math.min(devicePixelRatio||1,2)),as=W/H;
- sm=sm===null||still?pr:sm+(pr-sm)*.09;const head=Math.min(3.14,-.05+sm*3.45);const k=head<1.02?0:head<2.02?1:2;li.forEach((e,i)=>e.classList.toggle('on',i===k));
- const tall=as<1,vh=tall?Math.max(12.4,5.9/as):Math.max(8.7,14.2/as),sy=2/vh,sx=sy/as,dx=tall?.88:1.95,dy=tall?1.02:1.7,cx=tall?-.14:-.25,cy=tall?.18:-.04;
+ sm=sm===null||still?pr:sm+(pr-sm)*.09;const head=Math.min(3.6,-.05+sm*3.9);const k=head<1.02?0:head<2.02?1:2;li.forEach((e,i)=>e.classList.toggle('on',i===k));
+ const tall=as<1,vh=tall?Math.max(12.4,6.2/as):Math.max(6.5,10.9/as),sy=2/vh,sx=sy/as,dx=tall?1.6:3.1,dy=tall?1.:1.25,cx=tall?-.02:-.05,cy=tall?.24:.06;
  gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.uniform1f(u('t'),time());gl.uniform1f(u('yaw'),-.42+sm*.75);gl.uniform1f(u('head'),head);gl.uniform3f(u('sh'),dx,dy,.62);gl.uniform4f(u('fit'),sx,sy,cx-dx*1.5*sx,cy-dy*1.5*sy);
  gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)})}}
