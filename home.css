@@ -43,13 +43,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sand);outline-offse
 #pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #pin .in{position:static;max-width:none;height:100%;padding-block:clamp(32px,8vh,88px)}
 #pin h2{max-width:6.2em;position:relative}
-#pin ol{list-style:none;margin:0;padding:0;display:grid;position:absolute;left:77%;right:clamp(20px,3vw,40px);top:0;bottom:0;align-items:center}
-#pin li{grid-area:1/1;display:flex;flex-direction:column;gap:clamp(18px,3.4vh,34px);opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1);font-size:clamp(21px,2vw,32px);font-weight:400;line-height:1.2;letter-spacing:-.015em}
+#pin ol{list-style:none;margin:0;padding:0;display:grid;position:absolute;right:clamp(20px,3vw,40px);top:clamp(32px,8vh,88px);width:min(22vw,340px);text-align:right}
+#pin li{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-end;gap:clamp(18px,3.4vh,34px);opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1);font-size:clamp(21px,2vw,32px);font-weight:400;line-height:1.2;letter-spacing:-.015em}
 #pin li.on{opacity:1;transform:none}
 #pin li b{flex:none;font-weight:200;font-size:min(44vh,25vw);line-height:.74;letter-spacing:-.05em;color:#126E50}
 /* Without JavaScript, show all three steps at once */
 html:not(.js) #pin li{grid-area:auto;opacity:1;transform:none}
-@media(max-width:760px){#pin ol{left:56%;right:14px;top:auto;bottom:28px}#pin li{align-self:start;gap:22px;font-size:21px}#pin li b{font-size:min(23vh,50vw)}}
+@media(max-width:760px){#pin ol{right:20px;top:auto;bottom:28px;width:46%}#pin li{align-self:start;gap:22px;font-size:21px}#pin li b{font-size:min(23vh,50vw)}}
 #end{background:var(--wine);color:var(--cream);height:220vh}
 #hold{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;text-align:center}
 #hold h2{font-size:clamp(42px,7.6vw,118px);margin-bottom:48px}
