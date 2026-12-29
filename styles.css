@@ -218,32 +218,29 @@ h2 {
   line-height: 1.45;
 }
 
-/* Sample booking window (local preview only, see booking.js) */
-.booking {
-  width: min(28rem, calc(100vw - 2rem));
-  padding: 1.75rem;
-  border: 0;
-  border-radius: 1rem;
+/* Stand-in booking page (book.html) */
+.book { padding: 1rem var(--gutter) 4rem; }
+.book > * { padding-inline: 0; }
+
+.book-card {
+  max-width: 64rem;
+  margin-inline: auto;
   background: var(--paper);
-  color: var(--ink);
+  border-radius: 1rem;
+  overflow: hidden;
 }
 
-.booking::backdrop { background: rgb(59 10 24 / 0.7); }
-.booking h2 { margin-bottom: 1.25rem; }
-.booking h2:focus { outline: none; }
-.booking p { margin: 0 0 1rem; }
+.book-about, .book-picker { padding: clamp(1.5rem, 4vw, 2.5rem); }
+.book-about { background: var(--blush); }
+.book-about h1 { font-size: 1.75rem; line-height: 1.1; margin-bottom: 0.5rem; }
+.book-about p { margin: 0 0 1rem; line-height: 1.45; }
+.book-about .book-contact { margin: 1.5rem 0 0; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.book :focus-visible { outline-color: var(--burgundy); }
 
-.booking .booking-note {
-  padding: 0.6rem 0.9rem;
-  border-radius: 0.5rem;
-  background: var(--blush);
-  font-size: 1rem;
-  line-height: 1.4;
-}
-
-.booking button {
+.book-picker h2 { font-size: 1.25rem; margin: 0; }
+.book-picker h2:focus { outline: none; }
+.book-picker button {
   min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
   border: 1.5px solid var(--burgundy);
   border-radius: 0.5rem;
   background: transparent;
@@ -251,16 +248,50 @@ h2 {
   font: 500 1rem/1.2 var(--display);
   cursor: pointer;
 }
+.book-picker button:hover:not(:disabled) { background: var(--blush); }
+.book-picker button[aria-pressed="true"], .book-picker button[aria-pressed="true"]:hover { background: var(--burgundy); color: var(--paper); }
 
-.booking button:hover { background: var(--blush); }
-.booking button[aria-pressed="true"] { background: var(--burgundy); color: var(--paper); }
-.booking :focus-visible { outline-color: var(--burgundy-deep); }
+.book-columns { display: grid; gap: 2rem; }
+.book-month { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 0.75rem; }
+.book-month h2 { flex: 1; }
+.book-month button { width: 2.75rem; border-color: transparent; font-size: 1.25rem; }
+.book-month button:disabled { opacity: 0.3; cursor: default; }
 
-.booking-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-bottom: 1.25rem; }
-.booking .booking-days button { padding-inline: 0.25rem; }
-.booking-days span { display: block; font-size: 0.875rem; }
-.booking-times { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.25rem; }
-.booking .booking-close { border-color: transparent; padding-inline: 0.75rem; text-decoration: underline; }
+.book-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.25rem; text-align: center; }
+.book-days span { font: 500 0.875rem/2 var(--display); color: var(--ink-soft); }
+.book-days button { padding: 0; border-color: transparent; background: var(--blush); }
+.book-days button:hover:not(:disabled) { border-color: var(--burgundy); }
+.book-days button:disabled { background: transparent; color: var(--ink-soft); opacity: 0.55; cursor: default; }
+
+.book-times h2 { min-height: 2.75rem; display: flex; align-items: center; margin-bottom: 0.75rem; }
+.book-times div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+.book-zone { margin: 1rem 0 0; font-size: 1rem; line-height: 1.4; color: var(--ink-soft); }
+
+.book-confirm h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.book-confirm label { display: block; margin: 1.25rem 0 0.35rem; font: 500 1rem/1.3 var(--display); }
+.book-confirm input {
+  width: 100%;
+  max-width: 24rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--burgundy);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.book-send { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 1rem; }
+.book-send .button { background: var(--burgundy); color: var(--paper); }
+.book-send .button:hover { background: var(--burgundy-deep); }
+.book-picker .book-back { padding: 0; border: 0; text-decoration: underline; }
+
+@media (min-width: 40rem) {
+  .book-columns { grid-template-columns: 3fr 2fr; }
+  .book-times div { grid-template-columns: 1fr; }
+}
+@media (min-width: 60rem) {
+  .book-card { display: grid; grid-template-columns: 17rem 1fr; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .thread path { animation: none; stroke-dashoffset: 0; }
