@@ -8,7 +8,7 @@ const isLocal = location.protocol === 'file:' || ['localhost', '127.0.0.1'].incl
 if (isLocal && new URLSearchParams(location.search).has('edit')) {
   const STORE = 'wording-draft';
   const fields = [...document.querySelectorAll(
-    '.wordmark, .header-link, h1, h2, main p, dt, dd, .steps li, .button, .closing-alt a, .site-footer p'
+    '.wordmark, .header-link, h1, h2, main p, dt, dd, blockquote, figcaption b, .ref li, .steps li, .button, .closing-alt a, .site-footer p'
   )].filter((el) => !el.closest('dialog'));
 
   // Elements nested inside another field (the link inside "Prefer to write first?")
