@@ -57,3 +57,24 @@ html:not(.js) #pin li{grid-area:auto;opacity:1;transform:none}
 #lamp{position:absolute;inset:0;opacity:0;background:radial-gradient(circle 520px at var(--lx,50%) var(--ly,42%),rgba(251,225,189,.24),rgba(251,225,189,.08) 45%,transparent 78%)}
 #word h2{text-wrap:balance;color:transparent;background:radial-gradient(circle 560px at var(--tx,50%) var(--ty,50%),#FFF6E9,#FBE1BD 45%,#B98C7C);-webkit-background-clip:text;background-clip:text;padding-bottom:.08em}
 #foot{position:absolute;left:0;right:0;bottom:0;text-align:left;border-top:1px solid var(--burg);color:var(--sand);font-size:16px}#foot .in{padding-block:20px}
+
+/* Type: Yeseva One for titles, Times New Roman for body. Tinos stands in on devices without Times. */
+body,.button{font-family:"Times New Roman",Times,Tinos,serif;font-weight:400}
+body{font-size:20px;line-height:1.45}
+h1,h2,#better .big,#pin li b,.wordmark{font-family:"Yeseva One",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+#hero h1{font-size:clamp(36px,6.3vw,100px);line-height:1.04}
+#hero p{font-size:23px}
+.wordmark{font-size:23px;letter-spacing:0}
+#better h2{font-family:"Times New Roman",Times,Tinos,serif;font-size:clamp(23px,2vw,28px);letter-spacing:0}
+#better .big span{display:block}#better .big span+span{margin-top:.5em}
+#better .big{font-size:clamp(30px,3.95vw,54px);line-height:1.14}
+#better .note{font-size:23px}
+#refs h2,#pin h2{font-size:clamp(36px,4.7vw,76px);line-height:1.06}
+.ref blockquote{font-size:clamp(27px,3.2vw,47px);letter-spacing:-.01em}
+.ref figcaption b{font-size:24px;font-weight:700}
+#pin h2{max-width:8em}
+#pin li{font-size:clamp(23px,2.2vw,35px);letter-spacing:0}
+#pin li b{letter-spacing:0;color:#4A4F18}
+#hold h2{font-size:clamp(38px,6.4vw,100px);line-height:1.08}
+.button{font-size:20px;font-weight:700}
+#foot{font-size:18px}

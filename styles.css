@@ -6,9 +6,10 @@
   --linen: #E5D9C6;
   --sand: #E3C9A6;
   --green: #152810;
-  --emerald: #126E50;
+  --olive: #4A4F18;
   --ink-soft: #5B3B2A;
-  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --title: "Yeseva One", Georgia, serif;
+  --body: "Times New Roman", Times, Tinos, serif;
   --gutter: clamp(1.25rem, 5vw, 3rem);
 }
 
@@ -20,21 +21,21 @@ body {
   min-height: 100vh;
   background: var(--wine) radial-gradient(120% 90% at 75% 10%, #8A2F3A 0%, #5A0E26 45%, #3B0A18 100%) no-repeat;
   color: var(--wine);
-  font: 300 1.125rem/1.55 var(--display);
+  font: 400 1.25rem/1.45 var(--body);
 }
 
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--sand); outline-offset: 3px; border-radius: 2px; }
 
 .site-header { padding: 1.5rem var(--gutter); color: var(--paper); }
-.wordmark { font-weight: 600; font-size: 1.25rem; text-decoration: none; letter-spacing: -0.01em; }
+.wordmark { font: 400 1.4375rem/1.45 var(--title); text-decoration: none; }
 
-h1, h2 { margin: 0; font-weight: 300; letter-spacing: -0.03em; line-height: 1.15; }
+h1, h2 { margin: 0; font-family: var(--title); font-weight: 400; line-height: 1.15; }
 
 .button {
   display: inline-block;
-  font-weight: 500;
-  font-size: 1.0625rem;
+  font-weight: 700;
+  font-size: 1.1875rem;
   text-decoration: none;
   padding: 0.95rem 1.6rem;
   border-radius: 999px;
@@ -56,7 +57,7 @@ h1, h2 { margin: 0; font-weight: 300; letter-spacing: -0.03em; line-height: 1.15
 .book-about, .book-picker { padding: clamp(1.5rem, 4vw, 2.5rem); }
 .book-about { background: var(--green); color: var(--sand); }
 .book-about h1 { color: #FBE1BD; }
-.book-about h1 { font-size: 2.25rem; line-height: 1; margin-bottom: 0.5rem; }
+.book-about h1 { font-size: 2rem; line-height: 1.08; margin-bottom: 0.5rem; }
 .book-about p { margin: 0 0 1rem; line-height: 1.45; }
 .book-about .book-contact { margin: 1.5rem 0 0; font-size: 1rem; overflow-wrap: anywhere; }
 .book :focus-visible { outline-color: var(--burgundy); }
@@ -69,11 +70,11 @@ h1, h2 { margin: 0; font-weight: 300; letter-spacing: -0.03em; line-height: 1.15
   border-radius: 0.5rem;
   background: transparent;
   color: var(--burgundy);
-  font: 500 1rem/1.2 var(--display);
+  font: 400 1.125rem/1.2 var(--body);
   cursor: pointer;
 }
 .book-picker button:hover:not(:disabled) { background: var(--linen); }
-.book-picker button[aria-pressed="true"], .book-picker button[aria-pressed="true"]:hover { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+.book-picker button[aria-pressed="true"], .book-picker button[aria-pressed="true"]:hover { background: var(--olive); border-color: var(--olive); color: #fff; }
 
 .book-columns { display: grid; gap: 2rem; }
 .book-month { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 0.75rem; }
@@ -82,7 +83,7 @@ h1, h2 { margin: 0; font-weight: 300; letter-spacing: -0.03em; line-height: 1.15
 .book-month button:disabled { opacity: 0.3; cursor: default; }
 
 .book-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.25rem; text-align: center; }
-.book-days span { font: 500 0.875rem/2 var(--display); color: var(--ink-soft); }
+.book-days span { font: 700 0.9375rem/2 var(--body); color: var(--ink-soft); }
 .book-days button { padding: 0; border-color: transparent; background: var(--linen); }
 .book-days button:hover:not(:disabled) { border-color: var(--burgundy); }
 .book-days button:disabled { background: transparent; color: var(--ink-soft); opacity: 0.55; cursor: default; }
