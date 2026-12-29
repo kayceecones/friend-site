@@ -1,9 +1,11 @@
-// Stand-in booking page. It doesn't know Amanda's real availability, so picking a
-// time writes a request to send her by email or text; nothing is booked until she replies.
+// Stand-in booking page. The calendar button opens a Google Calendar event with Amanda
+// invited, so saving it sends the time to her calendar. It can't see when she's busy;
+// her own Google booking page will.
 const EMAIL = 'amandalea71@gmail.com';
 const PHONE = '+15626655353';
 const TIMES = [9, 10, 11, 13, 14, 15, 16]; // weekdays, on the hour
 const MONTHS_AHEAD = 2;
+const MINUTES = 30;
 
 const picker = document.getElementById('picker');
 const today = new Date();
@@ -62,31 +64,29 @@ function showCalendar() {
 }
 
 function showConfirm() {
+  const when = `${longDay(chosen)} at ${clock(chosen)}`;
+  const title = 'First conversation: Amanda Miller Coaching';
+  const message = encodeURIComponent(`Hi Amanda, I’d like to book a first conversation on ${when} (${zone(chosen)}).`);
+  const stamp = (date) => date.toISOString().replace(/[-:]|\.\d+/g, '');
+  const end = new Date(chosen.getTime() + MINUTES * 60000);
+  const calendar = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}`
+    + `&dates=${stamp(chosen)}/${stamp(end)}&add=${encodeURIComponent(EMAIL)}`;
+
   picker.innerHTML = `
     <section class="book-confirm">
-      <h2 tabindex="-1">${longDay(chosen)} at ${clock(chosen)}</h2>
+      <h2 tabindex="-1">${when}</h2>
       <p class="book-zone">${zone(chosen)}</p>
-      <label for="name">Your name</label>
-      <input id="name" autocomplete="name">
       <div class="book-send">
-        <a class="button" data-send="email">Email this request</a>
-        <a class="button" data-send="text">Text this request</a>
+        <a class="button" data-send="calendar" href="${calendar}" target="_blank" rel="noopener">Put it on Amanda’s calendar</a>
       </div>
-      <p>This opens a message to Amanda with your time filled in. Press send, and she’ll reply to confirm.</p>
+      <p>Google Calendar opens with Amanda invited. Save it and send the invitation.</p>
+      <div class="book-send">
+        <a class="button book-second" data-send="email" href="mailto:${EMAIL}?subject=${encodeURIComponent(title)}&body=${message}">Email Amanda</a>
+        <a class="button book-second" data-send="text" href="sms:${PHONE}?&body=${message}">Text Amanda</a>
+      </div>
       <button type="button" class="book-back" data-back>Pick another time</button>
     </section>`;
-  picker.querySelector('#name').addEventListener('input', updateLinks);
-  updateLinks();
   picker.querySelector('h2').focus();
-}
-
-function updateLinks() {
-  const name = picker.querySelector('#name').value.trim();
-  const body = encodeURIComponent(
-    `Hi Amanda, I’d like to book a first conversation on ${longDay(chosen)} at ${clock(chosen)} (${zone(chosen)}). Does that work for you?${name ? `\n\n${name}` : ''}`);
-  const subject = encodeURIComponent('First conversation with Human Agency');
-  picker.querySelector('[data-send="email"]').href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-  picker.querySelector('[data-send="text"]').href = `sms:${PHONE}?&body=${body}`;
 }
 
 picker.addEventListener('click', (event) => {
