@@ -62,8 +62,9 @@ html:not(.js) #pin li{grid-area:auto;opacity:1;transform:none}
 body,.button{font-family:"Times New Roman",Times,Tinos,serif;font-weight:400}
 body{font-size:20px;line-height:1.45}
 h1,h2,#better .big,#pin li b,.wordmark{font-family:"Yeseva One",Georgia,serif;font-weight:400;letter-spacing:-.01em}
-#hero h1{font-size:clamp(36px,6.3vw,100px);line-height:1.04}
+#hero h1{font-size:min(6.3vw,100px);line-height:1.12;white-space:nowrap}
 #hero p{font-size:23px}
+@media(max-width:600px){#hero p{font-size:20px}}
 .wordmark{font-size:23px;letter-spacing:0}
 #better h2{font-family:"Times New Roman",Times,Tinos,serif;font-size:clamp(23px,2vw,28px);letter-spacing:0}
 #better .big span{display:block}#better .big span+span{margin-top:.5em}
